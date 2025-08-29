@@ -40,7 +40,7 @@ class ArticuloController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Display the specified resour.
      *
      * @param  \App\Models\Articulo  $articulo
      * @return \Illuminate\Http\Response
