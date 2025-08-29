@@ -14,7 +14,8 @@ class MedidaController extends Controller
      */
     public function index()
     {
-        return ["medidas"];
+        $medida = Medida::where('estado', 1)->get();
+        return $medida;
     }
 
     /**
@@ -25,8 +26,13 @@ class MedidaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $medida = Medida::create([
+            'nombre' => $request->nombre
+        ]);
+
+        return $medida;
     }
+
 
     /**
      * Display the specified resource.
@@ -36,7 +42,7 @@ class MedidaController extends Controller
      */
     public function show(Medida $medida)
     {
-        //
+        return $medida;
     }
 
     /**
@@ -48,8 +54,13 @@ class MedidaController extends Controller
      */
     public function update(Request $request, Medida $medida)
     {
-        //
+        $medida->update([
+            'nombre' => $request->nombre
+        ]);
+
+        return $medida;
     }
+
 
     /**
      * Remove the specified resource from storage.
@@ -57,8 +68,9 @@ class MedidaController extends Controller
      * @param  \App\Models\Medida  $medida
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Medida $medida)
+    public function destroy($id)
     {
-        //
+        Medida::destroy($id); // Elimina el registro con el ID proporcionado
+        return response()->json(null, 204); // Responde con código 204 (sin contenido)
     }
 }

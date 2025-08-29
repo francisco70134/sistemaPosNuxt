@@ -14,7 +14,8 @@ class CategoriaController extends Controller
      */
     public function index()
     {
-        return ["categorias"];
+        $categoria = Categoria::where('estado', 1)->get();
+        return $categoria;
     }
 
     /**
@@ -25,9 +26,12 @@ class CategoriaController extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
+        $categoria = new Categoria();
+        $categoria->nombre = $request->nombre;
+        $categoria->save();
 
+        return $categoria;
+    }
     /**
      * Display the specified resource.
      *
@@ -36,7 +40,7 @@ class CategoriaController extends Controller
      */
     public function show(Categoria $categoria)
     {
-        //
+        return $categoria;
     }
 
     /**
@@ -48,7 +52,8 @@ class CategoriaController extends Controller
      */
     public function update(Request $request, Categoria $categoria)
     {
-        //
+        $categoria->nombre = $request->nombre;
+        $categoria->save();
     }
 
     /**
@@ -59,6 +64,8 @@ class CategoriaController extends Controller
      */
     public function destroy(Categoria $categoria)
     {
-        //
+        $categoria->estado = 0;
+        $categoria->save();
+        return $categoria;
     }
 }
